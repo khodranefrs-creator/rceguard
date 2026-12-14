@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="t d">
+  <title id="t">Guardian pair — original identity concept</title>
+  <desc id="d">Two interlocking shield arcs, one amber and one ink, enclosing a clock face. Track N independently created concept; not an existing trademark.</desc>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 9 C33 9 22 16 22 16 V44 C22 63 33 76 48 86 C48 75 59 62 59 44 V16 C59 16 48 9 48 9 Z" fill="#8C5A10" stroke="#74490D" stroke-width="2"/>
+    <path d="M48 9 C63 9 74 16 74 16 V44 C74 63 63 76 48 86 C48 75 37 62 37 44 V16 C37 16 48 9 48 9 Z" fill="#1C252B" fill-opacity="0.94" stroke="#1C252B" stroke-width="2"/>
+    <circle cx="48" cy="45" r="14" fill="#FBFAF7" stroke="#8C5A10" stroke-width="2.5"/>
+    <path d="M48 35 V45 L54.5 49" fill="none" stroke="#8C5A10" stroke-width="2.5"/>
+    <circle cx="48" cy="45" r="2" fill="#8C5A10"/>
+  </g>
+</svg>

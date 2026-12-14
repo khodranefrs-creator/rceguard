@@ -1,0 +1,46 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.der
+id_rsa*
+id_ed25519*
+id_dsa*
+*.keystore
+credentials*.json
+*secret*
+*token*
+*password*
+
+# Private / operational data
+*.sqlite
+*.db
+*.dump
+*.sql.gz
+*.bak
+*.backup
+customer*.csv
+customers*.csv
+private/
+
+# Browser profiles and session data
+User Data/
+Chrome Profile/
+Local Storage/
+Session Storage/
+Cookies
+History
+Login Data
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.idea/
+.vscode/
