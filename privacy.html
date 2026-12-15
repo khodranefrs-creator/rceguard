@@ -1,38 +1,27 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidad — RCE Guard</title>
 <link rel="icon" href="/assets/identity-mark-concept.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css"><script defer src="/assets/data.js"></script><script defer src="/assets/app.js"></script></head>
 <body>
-<div class="notice">Implementación de referencia independiente: no crea cuentas, no procesa pagos y no almacena datos personales.</div>
-<header class="site"><div class="wrap">
-  <div class="brand-row"><a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><b>RCE <span>Guard</span></b></a>
-  <div class="counter"><strong>117</strong><span>inscripciones seguidas en el registro</span></div></div>
-  <nav class="main" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/revisores">Directorio</a><a href="/pricing">Precios</a><a href="/docs">Documentación</a><a href="/privacy" aria-current="page">Privacidad</a></nav>
-</div></header>
-<main class="wrap">
-  <h1>Política de privacidad</h1>
-  <p class="lede">Esta demostración se ejecuta en el navegador con una muestra de registros públicos del MINVU. No hay cuentas, bases de datos ni procesadores de pago.</p>
-  <h2>Datos que intervienen</h2>
-  <ul>
-    <li><strong>Registro público:</strong> nombre, tipo, categoría, región y fecha de vencimiento de la nómina del MINVU. No se muestran correos ni teléfonos.</li>
-    <li><strong>Consultas:</strong> la búsqueda se procesa localmente en tu navegador; no se envía a ningún servidor de esta demostración.</li>
-    <li><strong>Cookies:</strong> ninguna. No hay analítica de terceros ni cookies de seguimiento.</li>
-  </ul>
-  <h2>Lo que no hacemos</h2>
-  <div class="trust"><ul>
-    <li>No pedimos contraseñas, RUT, cédulas ni datos bancarios.</li>
-    <li>No tramitamos ni renovamos inscripciones.</li>
-    <li>No vendemos ni compartimos datos con terceros.</li>
-    <li>No afirmamos ser el MINVU ni el Estado de Chile.</li>
-  </ul></div>
-  <h2>Modelo de referencia</h2>
-  <p class="small">El diseño de referencia para un servicio operativo describe cuentas, alertas por correo y SMS, informes y pagos, con medidas de protección de datos (Ley 21.719): inventario de tratamientos, plazo de 30 días para derechos, política de retención y protocolo de vulneraciones. Esos componentes <strong>no están activos</strong> en esta demostración.</p>
-  <p class="small">Fuente: Ministerio de Vivienda y Urbanismo (MINVU), DITEC, nómina pública de Revisores de Cálculo Estructural, edición de diciembre de 2026.</p>
+<div class="notice-bar">Implementación de referencia: sin cuentas, sin pagos y sin almacenamiento de datos personales.</div>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><span>RCE <span class="dot">Guard</span></span></a>
+<button class="mobile-toggle" aria-label="Abrir navegación">☰</button>
+<nav class="site-nav"><a href="/product">Producto</a><a href="/revisores">Directorio</a><a href="/dashboard">Plataforma</a><a href="/pricing">Precios</a><a href="/docs">Recursos</a><a href="/dashboard" class="nav-cta">Abrir demo</a></nav></div></header>
+<main class="wrap section tight">
+<div class="section-head"><div><p class="eyebrow">Privacidad</p><h1 style="font-size:clamp(30px,4vw,46px)">Datos públicos, mínimos y trazables.</h1></div></div>
+<div class="grid g2">
+  <div class="card"><h3>Qué datos intervienen</h3><p class="muted" style="margin-top:10px">Registros públicos del MINVU: nombre, categoría, región y fecha de vencimiento de la muestra. No se muestran correos ni teléfonos.</p>
+    <p class="muted" style="margin-top:10px">Las búsquedas se ejecutan en tu navegador; no se envían a servidor alguno en esta demostración.</p></div>
+  <div class="card"><h3>Qué no hacemos</h3><p class="muted" style="margin-top:10px">No pedimos contraseñas, RUT, cédulas ni datos bancarios. No vendemos datos. No afirmamos ser el MINVU ni el Estado de Chile.</p></div>
+</div>
+<div class="grid g2" style="margin-top:20px">
+  <div class="card"><h3>Cookies y analítica</h3><p class="muted" style="margin-top:10px">No hay cookies ni analítica de terceros. La tipografía se sirve desde Google Fonts, que puede procesar la solicitud de la fuente.</p></div>
+  <div class="card"><h3>Base para un servicio operativo</h3><p class="muted" style="margin-top:10px">El diseño de referencia prevé inventario de tratamientos, derechos ARCO con plazo de 30 días, política de retención y protocolo de vulneraciones, conforme al marco chileno (Ley 21.719, vigente desde el 15 de octubre de 2027 según Ley 21.855). Estos mecanismos no están activos en la demostración.</p></div>
+</div>
+<div class="card" style="margin-top:20px"><h3>Consultas</h3><p class="muted" style="margin-top:10px">Para preguntas sobre esta implementación, usa la página de <a href="/contact">contacto</a>. No existe aquí un canal de datos personales ni un responsable de tratamiento designado.</p></div>
 </main>
-<footer><div class="wrap"><p>Implementación de referencia independiente — no afiliada al MINVU ni al Estado de Chile.</p><p><a href="/">Inicio</a> · <a href="/docs">Documentación</a></p></div></footer>
-</body>
-</html>
+<footer class="foot"><div class="wrap"><p>Implementación de referencia independiente — no afiliada al MINVU ni al Estado de Chile.</p><p><a href="/">Inicio</a> · <a href="/terms">Términos</a> · <a href="/docs">Documentación</a></p></div></footer>
+</body></html>

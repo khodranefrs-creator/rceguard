@@ -1,71 +1,133 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RCE Guard — el guardián de la inscripción RCE en Chile</title>
-<meta name="description" content="Vigilancia sobre la nómina pública del Registro Nacional de Revisores de Cálculo Estructural del MINVU: dos relojes, cambios detectados y prueba fechada.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCE Guard — Compliance intelligence para registros profesionales</title>
+<meta name="description" content="Plataforma independiente de inteligencia de registros: vigencia, actualización anual, detección de cambios y evidencia verificable.">
 <link rel="icon" href="/assets/identity-mark-concept.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
-<script defer src="/assets/app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<script defer src="/assets/data.js"></script><script defer src="/assets/app.js"></script>
 </head>
 <body data-page="home">
-<div class="notice">Implementación de referencia independiente — demostración pública con una muestra de la nómina; no es el servicio comercial ni tramita renovaciones.</div>
-<header class="site"><div class="wrap">
-  <div class="brand-row">
-    <a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><b>RCE <span>Guard</span></b></a>
-    <div class="counter"><strong>117</strong><span>inscripciones seguidas en el registro</span></div>
-  </div>
-  <nav class="main" aria-label="Navegación principal">
-    <a href="/" aria-current="page">Inicio</a><a href="/revisores">Directorio</a><a href="/pricing">Precios</a><a href="/docs">Documentación</a><a href="/privacy">Privacidad</a>
+<div class="notice-bar">Implementación de referencia independiente · datos de demostración · no es el servicio comercial ni tramita gestiones ante el MINVU.</div>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><span>RCE <span class="dot">Guard</span></span></a>
+  <button class="mobile-toggle" aria-label="Abrir navegación">☰</button>
+  <nav class="site-nav">
+    <a href="/product">Producto</a><a href="/revisores">Directorio</a><a href="/dashboard">Plataforma</a><a href="/pricing">Precios</a><a href="/docs">Recursos</a>
+    <a href="/dashboard" class="nav-cta">Abrir demo</a>
   </nav>
 </div></header>
-<main class="wrap">
-  <section class="hero">
-    <h1>Agrega tu inscripción — la vigilancia comienza al instante.</h1>
-    <p class="lede">RCE Guard relee la nómina pública del MINVU y vigila los dos relojes que verdaderamente importan: la vigencia de seis años y la actualización anual de antecedentes de julio. La persona que vigilas no puede saberlo.</p>
-    <section class="card" aria-labelledby="lookupTitle">
-      <h3 id="lookupTitle">Mira la ficha de tu revisor — gratis, sin cuenta</h3>
-      <p class="small">Escribe un nombre: la ficha pública muestra tipo, categoría, región, fecha de vencimiento exacta y el estado de ambos relojes.</p>
-      <div class="lookup">
-        <label class="sr-only" for="lookupQ">Nombre del revisor</label>
-        <input id="lookupQ" type="search" placeholder="Nombre del revisor, ej. Larrain" autocomplete="off">
-        <button class="btn" id="lookupBtn" type="button">Mostrar mi ficha</button>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--teal-400)">Registry intelligence · Chile RCE</p>
+    <h1>La vigencia de un registro no debería descubrirse tarde.</h1>
+    <p class="lede">RCE Guard convierte la nómina pública del MINVU en señales claras: vigencia de seis años, actualización anual de julio y cambios entre ediciones, con evidencia fechada y trazable.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/dashboard">Explorar la plataforma</a>
+      <a class="btn btn-light" href="/revisores">Consultar el directorio</a>
+    </div>
+    <div class="hero-notes"><span>✓ Sin cuenta para consultar</span><span>✓ Fuente pública oficial</span><span>✓ Servicio independiente</span></div>
+
+    <div class="preview" aria-label="Vista previa de la plataforma — datos de demostración">
+      <div class="preview-bar"><i></i><i></i><i></i><span style="font-size:10px;color:#71849C;margin-left:8px">rceguard / overview · DEMO PREVIEW</span></div>
+      <div class="preview-stage">
+        <aside class="preview-side"><div class="on">▦ Overview</div><div>▤ Monitored records</div><div>◷ Deadlines</div><div>⇄ Changes</div><div>▧ Reports</div><div>⚙ Settings</div></aside>
+        <div class="preview-main">
+          <div class="preview-metrics">
+            <div class="preview-metric"><span>Registros de muestra</span><b>8</b></div>
+            <div class="preview-metric"><span>Requieren atención</span><b style="color:#F0B357">4</b></div>
+            <div class="preview-metric"><span>Próximos vencimientos</span><b>4</b></div>
+            <div class="preview-metric"><span>Edición verificada</span><b style="font-size:14px">Dic 2026</b></div>
+          </div>
+          <div class="preview-table">
+            <div class="r head"><span>REVISOR</span><span>VENCIMIENTO</span><span>ESTADO</span></div>
+            <div class="r"><span>A. O. Medina Guajardo</span><span>28-12-2026</span><span style="color:#F0B357">Atención</span></div>
+            <div class="r"><span>L. G. A. Palma Wenzel</span><span>28-12-2026</span><span style="color:#F0B357">Atención</span></div>
+            <div class="r"><span>C. E. Burgos Arellano</span><span>29-01-2027</span><span style="color:#F0B357">Renovación</span></div>
+            <div class="r"><span>J. M. Gelmi Weston</span><span>12-02-2027</span><span style="color:#F0B357">Renovación</span></div>
+          </div>
+        </div>
       </div>
-      <div id="lookupOut" aria-live="polite"></div>
-    </section>
-  </section>
-
-  <h2>Qué vigilamos</h2>
-  <div class="grid three">
-    <section class="card"><h3>El vencimiento de seis años</h3><p class="small">Avisos escalonados a 12, 6, 3 y 1 meses, calculados desde la fecha oficial de la nómina — nunca desde una fecha escrita a mano.</p></section>
-    <section class="card"><h3>El reloj de julio</h3><p class="small">La actualización anual de antecedentes (D.S. 134, art. 24). Sin actualización, la inscripción queda suspendida automáticamente hasta cumplir.</p></section>
-    <section class="card"><h3>Los cambios entre ediciones</h3><p class="small">Renovación registrada, cambio de estado, renombramiento o desaparición: cada cambio se fecha y se conserva.</p></section>
+    </div>
   </div>
+</section>
 
-  <h2>Lo que nunca te vamos a pedir</h2>
-  <div class="trust">
-    <p>Cartas y correos de aspecto oficial circulan en todos los rubros regulados. Queda por escrito:</p>
-    <ul class="small">
-      <li>Tu contraseña de ningún portal del Estado — todo lo que vigilamos es registro público.</li>
-      <li>Un pago por correo, teléfono, texto o carta — los planes se pagan solo en el sitio.</li>
-      <li>Una «tasa del gobierno» — no somos el gobierno y no cobramos nada para él.</li>
-      <li>Tu RUT, cédula o datos bancarios por correo o teléfono.</li>
-      <li>Acceso a tu computadora, ni instalación de software.</li>
-    </ul>
-    <p class="small">RCE Guard no está afiliado al MINVU ni al Estado de Chile. El revisor renueva y actualiza su propia inscripción.</p>
+<section class="section" style="background:#fff"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Por qué existe</p><h2>Datos públicos. Vigilancia privada.</h2></div>
+    <p class="muted" style="max-width:420px">La información está disponible. Lo que falta es alguien que la lea contra el calendario y conserve cada observación.</p></div>
+  <div class="grid g2" style="align-items:stretch">
+    <div class="panel"><div class="panel-body">
+      <p class="eyebrow">01 · Señal</p><h3 style="margin-top:8px">Solo lo que importa</h3>
+      <p class="muted" style="margin-top:10px">Dos relojes — vigencia de seis años y actualización de julio — más los cambios que aparecen entre ediciones de la nómina. Sin ruido.</p>
+      <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><span class="badge ok">Disponible en demo</span><span class="badge neutral">Ingesta completa: planeada</span></div>
+    </div></div>
+    <div class="panel"><div class="panel-body">
+      <p class="eyebrow">02 · Evidencia</p><h3 style="margin-top:8px">Cada dato, fechado</h3>
+      <p class="muted" style="margin-top:10px">La fecha de publicación de la fuente y la fecha de observación del sistema son cosas distintas. La plataforma las separa para que puedas auditar el origen.</p>
+      <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><span class="badge ok">Edición visible</span><span class="badge neutral">Historial: planeado</span></div>
+    </div></div>
   </div>
+</div></section>
 
-  <h2>Estado de esta implementación</h2>
-  <div class="card">
-    <p><span class="badge ok">Funciona</span> Consulta de fichas de la muestra pública, directorio, cálculo de ambos relojes, páginas de precios y privacidad, y navegación responsive.</p>
-    <p><span class="badge warn">Planificado</span> Ingesta automática de todas las ediciones, historial de cambios persistente, alertas por correo y SMS, informes PDF y checkout. Requieren infraestructura y autorización de despliegue; <strong>no se presentan como funciones activas</strong>.</p>
-    <p class="small">Los datos mostrados son una muestra de registros públicos de la edición de diciembre de 2026. Verifique cualquier ficha en <a href="https://proveedores-tecnicos.minvu.gob.cl" rel="noopener">el portal oficial del MINVU</a>.</p>
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Flujo de trabajo</p><h2>De la nómina a la decisión</h2></div><a class="btn btn-ghost btn-sm" href="/product">Ver producto</a></div>
+  <div class="grid g4">
+    <div class="card"><div class="mono muted">01</div><h3 style="margin-top:10px">Leer</h3><p class="muted" style="margin-top:8px">La nómina pública oficial, edición por edición.</p></div>
+    <div class="card"><div class="mono muted">02</div><h3 style="margin-top:10px">Comparar</h3><p class="muted" style="margin-top:8px">Fecha de vencimiento, estado, categoría y desapariciones.</p></div>
+    <div class="card"><div class="mono muted">03</div><h3 style="margin-top:10px">Anticipar</h3><p class="muted" style="margin-top:8px">Escalera de avisos 12/6/3/1 meses y reloj de julio.</p></div>
+    <div class="card"><div class="mono muted">04</div><h3 style="margin-top:10px">Conservar</h3><p class="muted" style="margin-top:8px">Registro fechado de lo observado, con fuente.</p></div>
   </div>
+</div></section>
+
+<section class="section" style="background:var(--navy-900);color:#fff"><div class="wrap">
+  <div class="grid g2" style="align-items:center">
+    <div><p class="eyebrow" style="color:var(--teal-400)">Confianza</p><h2 style="color:#fff">No somos el gobierno. Y lo decimos.</h2>
+      <p style="color:#AFC0D2;margin-top:16px">RCE Guard es un servicio privado e independiente. Nunca pedimos contraseñas de portales del Estado, pagos por correo, tasas de gobierno ni acceso a tu computadora. Renuevas tú ante el MINVU.</p>
+      <a class="btn btn-light" href="/privacy" style="margin-top:22px">Política de privacidad</a></div>
+    <div class="panel" style="background:#101C30;border-color:rgba(255,255,255,.12)"><div class="panel-body">
+      <p class="mono" style="color:var(--teal-400)">FUENTE DE DATOS</p>
+      <p style="margin-top:10px;font-weight:600">MINVU · DITEC</p>
+      <p style="color:#AFC0D2;font-size:13px;margin-top:8px">Nómina de inscritos en el Registro Nacional de Revisores de Cálculo Estructural. Edición de diciembre de 2026.</p>
+      <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;color:#8FA2B8;font-size:12px">Verificación disponible en el portal público oficial.</div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Precios</p><h2>Empieza gratis. Crece por registro.</h2></div><a class="btn btn-ghost btn-sm" href="/pricing">Ver precios completos</a></div>
+  <div class="grid g2">
+    <div class="card"><h3>Gratis</h3><p class="mono" style="font-size:24px;margin-top:10px">US$ 0</p><p class="muted" style="margin-top:8px">Estado actual de un registro, sin alertas. Consulta pública sin cuenta.</p></div>
+    <div class="card" style="border-color:var(--teal)"><h3>Pro</h3><p class="mono" style="font-size:24px;margin-top:10px">US$ 10 <span class="muted" style="font-size:13px">/ mes · 1.er registro</span></p><p class="muted" style="margin-top:8px">Alertas, historial e informes. Tarifa decreciente por registro adicional.</p><p class="muted" style="font-size:12px;margin-top:10px">El checkout no está habilitado en esta implementación de referencia.</p></div>
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Preguntas</p><h2>Antes de empezar</h2></div></div>
+  <div class="faq panel"><div class="panel-body">
+    <details><summary>¿Los datos son reales?</summary><p>Usamos una muestra de registros públicos de la nómina del MINVU, edición de diciembre de 2026. La plataforma completa no está activa en esta demostración.</p></details>
+    <details><summary>¿RCE Guard renueva mi inscripción?</summary><p>No. Vigilamos y avisamos; la renovación y la actualización las realiza el titular ante el MINVU.</p></details>
+    <details><summary>¿Es un servicio oficial?</summary><p>No. RCE Guard no está afiliado al MINVU ni al Estado de Chile.</p></details>
+    <details><summary>¿Qué funciones están operativas hoy?</summary><p>Consulta de fichas de la muestra, directorio, cálculo de relojes y navegación. Las alertas, cuentas, informes y pagos están documentados como funcionalidad planeada.</p></details>
+  </div></div>
+</div></section>
+
+<section class="section" style="background:var(--navy-900)"><div class="wrap" style="text-align:center">
+  <p class="eyebrow" style="color:var(--teal-400)">Siguiente paso</p><h2 style="color:#fff;font-size:clamp(28px,4vw,44px)">Convierte la nómina en una señal.</h2>
+  <p style="color:#AFC0D2;margin:16px auto 24px;max-width:560px">Explora la plataforma con datos de demostración o consulta una ficha pública sin crear cuenta.</p>
+  <a class="btn btn-primary" href="/dashboard">Explorar la plataforma</a>
+</div></section>
 </main>
-<footer><div class="wrap">
-  <p>El guardián de la inscripción RCE en Chile. Implementación de referencia independiente basada en fuentes públicas.</p>
-  <p><a href="/revisores">Directorio</a> · <a href="/pricing">Precios</a> · <a href="/docs">Documentación</a> · <a href="/privacy">Privacidad</a> · <a href="https://github.com/khodranefrs-creator/rceguard" rel="noopener">Código fuente</a></p>
-</div></footer>
+
+<footer class="foot"><div class="wrap"><div class="foot-grid">
+  <div><a class="brand" href="/" style="margin-bottom:12px"><img src="/assets/identity-mark-concept.svg" alt=""><span>RCE <span class="dot">Guard</span></span></a><p style="font-size:13px;max-width:320px">Inteligencia de registros profesionales. Implementación de referencia independiente basada en fuentes públicas.</p></div>
+  <div><b>Producto</b><ul><li><a href="/product">Producto</a></li><li><a href="/dashboard">Plataforma</a></li><li><a href="/revisores">Directorio</a></li><li><a href="/pricing">Precios</a></li></ul></div>
+  <div><b>Recursos</b><ul><li><a href="/docs">Documentación</a></li><li><a href="/terms">Términos</a></li><li><a href="/privacy">Privacidad</a></li><li><a href="/contact">Contacto</a></li></ul></div>
+  <div><b>Fuente</b><ul><li><a href="https://proveedores-tecnicos.minvu.gob.cl" rel="noopener">Nómina MINVU</a></li><li><a href="https://github.com/khodranefrs-creator/rceguard" rel="noopener">GitHub</a></li></ul></div>
+</div><p style="margin-top:28px;font-size:12px">No afiliado al MINVU ni al Estado de Chile. Los datos mostrados son una muestra pública; no constituyen un dictamen legal.</p></div></footer>
 </body>
 </html>

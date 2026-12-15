@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plazos — RCE Guard Platform</title>
+<link rel="icon" href="/assets/identity-mark-concept.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css"><script defer src="/assets/data.js"></script><script defer src="/assets/app.js"></script></head>
+<body data-page="deadlines"><div class="app">
+<aside class="sidebar">
+  <a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><span>RCE <span class="dot">Guard</span></span></a>
+  <div class="workspace"><span>Workspace</span><b>Demo · Chile RCE</b></div>
+  <p class="side-group">Monitoreo</p>
+  <a class="side-link" href="/dashboard">▦ Overview</a><a class="side-link" href="/records">▤ Mis registros</a>
+  <a class="side-link" href="/revisores">⌕ Directorio</a><a class="side-link" href="/changes">⇄ Cambios</a><a class="side-link" href="/deadlines" aria-current="page">◷ Plazos</a>
+  <p class="side-group">Próximamente</p>
+  <a class="side-link" href="#">▧ Informes <span class="soon">PLAN</span></a><a class="side-link" href="#">✉ Notificaciones <span class="soon">PLAN</span></a>
+  <a class="side-link" href="#">♧ Equipo <span class="soon">PLAN</span></a><a class="side-link" href="#">⚙ Ajustes <span class="soon">PLAN</span></a>
+  <div class="side-foot">DEMO PREVIEW · sin autenticación real</div>
+</aside>
+<div class="main-area"><header class="topbar"><h1>Plazos</h1><div class="spacer"></div><span class="badge info"><span class="dotmark"></span>DEMO PREVIEW</span><div class="avatar">RG</div></header>
+<div class="app-body">
+  <p class="muted" style="margin-bottom:18px">Estados calculados sobre la muestra pública. <b>Desconocido</b> significa ausencia de evidencia, no retraso. Nunca clasificamos como vencido sin una fecha oficial.</p>
+  <div class="grid g2">
+    <section class="panel"><div class="panel-head"><h3>Vencimientos de la muestra</h3><span class="mono muted">Orden cronológico</span></div><div class="panel-body" id="deadlineList" style="padding-top:6px"></div></section>
+    <section class="panel"><div class="panel-head"><h3>Leyenda de estados</h3></div><div class="panel-body" style="display:flex;gap:8px;flex-wrap:wrap;align-content:flex-start">
+      <span class="badge ok">Vigente</span><span class="badge warn">Ventana de renovación</span><span class="badge warn">Renovación · 3/6 meses</span>
+      <span class="badge bad">Atención · 1 mes</span><span class="badge bad">Vencida (con fecha oficial)</span>
+      <span class="badge unknown">Sin evidencia</span><span class="badge neutral">No verificado</span>
+      <p class="muted" style="font-size:12px;margin-top:16px;width:100%">La actualización de julio se marca como <b>no verificada</b> cuando la muestra no contiene evidencia de la nómina; nunca como vencida por el solo paso del calendario.</p>
+    </div></section>
+  </div>
+</div></div></div></body></html>

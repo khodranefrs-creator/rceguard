@@ -1,132 +1,166 @@
-/* RCE Guard — independent reference implementation (client-side demo).
-   Public MINVU sample records, December 2026 edition.
-   Clock logic follows docs/02-track-n/09-implementation-specifications.md */
+/* RCE Guard — UI behaviours for the reference implementation.
+   Consumes window.RCEData; all numbers shown are derived from the demo sample. */
 (function () {
   "use strict";
+  var D = window.RCEData;
+  if (!D) return;
+  var esc = D.esc, fmt = D.fmt, expiry = D.expiryClock, july = D.julyClock;
 
-  var EDITION = "diciembre 2026";
-  var SOURCE = "https://proveedores-tecnicos.minvu.gob.cl";
-
-  var ENTITIES = [
-    { id: "antonio-omar-medina-guajardo-metropolitana", name: "ANTONIO OMAR MEDINA GUAJARDO", category: "primera", region: "Metropolitana", exp: "2026-12-28", status: "VIGENTE", missedYear: null },
-    { id: "leopoldo-german-arturo-palma-wenzel-metropolitana", name: "LEOPOLDO GERMÁN ARTURO PALMA WENZEL", category: "primera", region: "Metropolitana", exp: "2026-12-28", status: "VIGENTE", missedYear: null },
-    { id: "carlos-enrique-burgos-arellano-maule", name: "CARLOS ENRIQUE BURGOS ARELLANO", category: "segunda", region: "Maule", exp: "2027-01-29", status: "VIGENTE", missedYear: null },
-    { id: "jose-manuel-gelmi-weston-valparaiso", name: "JOSÉ MANUEL GELMI WESTON", category: "primera", region: "Valparaiso", exp: "2027-02-12", status: "VIGENTE", missedYear: null },
-    { id: "alfonso-larrain-vial-metropolitana", name: "ALFONSO LARRAÍN VIAL", category: "primera", region: "Metropolitana", exp: "2027-09-23", status: "VIGENTE", missedYear: 2026 },
-    { id: "jaime-demetrio-concha-larrain-metropolitana", name: "JAIME DEMETRIO CONCHA LARRAÍN", category: "primera", region: "Metropolitana", exp: "2027-11-29", status: "VIGENTE", missedYear: 2026 },
-    { id: "antonio-jose-skorin-pancirov-antofagasta", name: "ANTONIO JOSÉ SKORIN PANCIROV", category: "primera", region: "Antofagasta", exp: "2028-01-27", status: "VIGENTE", missedYear: null },
-    { id: "claudio-javier-fernandez-risco-metropolitana", name: "CLAUDIO JAVIER FERNÁNDEZ RISCO", category: "tercera", region: "Metropolitana", exp: "2031-12-31", status: "VIGENTE", missedYear: null }
-  ];
-
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function utc(y, m, d) { return Date.UTC(y, m - 1, d); }
-  function parseDate(s) { var p = s.split("-"); return utc(+p[0], +p[1], +p[2]); }
-  function todayUTC() { var n = new Date(); return utc(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate()); }
-  function fmt(ts) {
-    var d = new Date(ts);
-    return String(d.getUTCDate()).padStart(2, "0") + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + d.getUTCFullYear();
-  }
-  function days(toTs) { return Math.round((toTs - todayUTC()) / 86400000); }
-
-  function expiryClock(e) {
-    var left = days(parseDate(e.exp));
-    var label, cls;
-    if (left < 0) { label = "Inscripción vencida hace " + Math.abs(left) + " días"; cls = "bad"; }
-    else if (left <= 30) { label = "Vencimiento inminente · aviso a 1 mes"; cls = "bad"; }
-    else if (left <= 90) { label = "Iniciar renovación · aviso a 3 meses"; cls = "bad"; }
-    else if (left <= 180) { label = "Iniciar renovación · aviso a 6 meses"; cls = "warn"; }
-    else if (left <= 365) { label = "Ventana de renovación abierta · aviso a 12 meses"; cls = "warn"; }
-    else { label = "Vigente · sin aviso pendiente"; cls = "ok"; }
-    return { left: left, label: label, cls: cls, filing: fmt(parseDate(e.exp) - 365 * 86400000) };
-  }
-
-  function julyClock(e) {
-    var n = new Date(), y = n.getUTCFullYear(), m = n.getUTCMonth() + 1;
-    var start = utc(y, 7, 1), end = utc(y, 7, 31), t = todayUTC();
-    var label, cls, missed = e.missedYear;
-    if (t > end) { label = "Ventana de julio " + y + " cerrada · actualización pendiente"; cls = "bad"; missed = y; }
-    else if (t >= start) { label = "Ventana de julio " + y + " abierta"; cls = "warn"; }
-    else { label = "Próxima ventana: julio " + y; cls = "ok"; }
-    return { label: label, cls: cls, missed: missed, window: "01-07-" + y + " — 31-07-" + y };
-  }
+  function badge(cls, text) { return '<span class="badge ' + cls + '"><span class="dotmark"></span>' + esc(text) + '</span>'; }
+  function stateLabel(x) { return badge(x.cls, x.label); }
 
   function proofCard(e) {
-    var x = expiryClock(e), j = julyClock(e);
-    return '<article class="card" aria-label="Ficha de ' + esc(e.name) + '">' +
-      '<div class="proof-head"><div><h2>' + esc(e.name) + '</h2>' +
-      '<p class="small">Revisores de Proyecto de Cálculo Estructural · categoría ' + esc(e.category) + ' · ' + esc(e.region) + '</p></div>' +
-      '<span class="badge ' + x.cls + '">' + esc(x.label) + '</span></div>' +
-      '<span class="edition">Nómina MINVU · ' + EDITION + '</span>' +
-      '<div class="grid two">' +
-      '<section class="clock"><div class="label">Vigencia seis años</div>' +
-      '<div class="date">' + fmt(parseDate(e.exp)) + '</div>' +
-      '<div class="days">' + x.left + ' días restantes · registro de renovación: ' + esc(x.filing) + '</div></section>' +
-      '<section class="clock"><div class="label">Actualización anual de julio</div>' +
-      '<div class="date">' + esc(j.window) + '</div>' +
-      '<div class="days">' + esc(j.label) + (j.missed ? ' · año pendiente: ' + j.missed : '') + '</div></section>' +
-      '</div><p class="small">Servicio independiente de vigilancia. No afiliado al MINVU ni al Estado de Chile. ' +
-      'Verifique esta ficha en <a href="' + SOURCE + '" rel="noopener">la nómina oficial</a>.</p></article>';
-  }
-
-  function normalize(s) {
-    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-  }
-  function find(q) {
-    var terms = normalize(q).split(/\s+/).filter(Boolean);
-    if (!terms.length) return [];
-    return ENTITIES.filter(function (e) {
-      var hay = normalize(e.name + " " + e.region + " " + e.id);
-      return terms.every(function (t) { return hay.indexOf(t) >= 0; });
-    });
+    var x = expiry(e), j = july(e);
+    return '<article class="panel">' +
+      '<div class="panel-head"><div><h3>' + esc(e.name) + '</h3>' +
+      '<p class="muted" style="font-size:13px;margin-top:4px">Revisores de Proyecto de Cálculo Estructural · categoría ' + esc(e.category) + ' · ' + esc(e.region) + '</p></div>' +
+      stateLabel(x) + '</div>' +
+      '<div class="panel-body">' +
+      '<p class="mono muted" style="margin-bottom:14px">Nómina MINVU · ' + D.EDITION + ' · registro ' + esc(e.id) + '</p>' +
+      '<div class="grid g2">' +
+      '<div class="metric"><div class="k">Vigencia — seis años</div><div class="v" style="font-size:22px">' + x.date + '</div><div class="s">' + x.left + ' días restantes · registro de renovación ' + x.filing + '</div></div>' +
+      '<div class="metric"><div class="k">Actualización anual de julio</div><div class="v" style="font-size:22px">' + esc(j.window) + '</div><div class="s">' + esc(j.label) + '</div></div>' +
+      '</div><div style="margin-top:16px">' + badge("info", "DEMO · dato público de muestra") + ' ' + badge(j.cls, j.key === "unknown" ? "No verificado" : j.label) + '</div>' +
+      '<p class="muted" style="font-size:12px;margin-top:14px">Servicio independiente, no afiliado al MINVU ni al Estado de Chile. Verifique en <a href="' + D.SOURCE + '" rel="noopener">la nómina oficial</a>. ' +
+      'Los estados se calculan sobre una muestra; no constituyen un dictamen legal.</p>' +
+      '</div></article>';
   }
 
   function initLookup() {
     var input = document.getElementById("lookupQ"), btn = document.getElementById("lookupBtn"), out = document.getElementById("lookupOut");
+    if (!out) return;
     function run() {
       var q = input.value;
-      if (!q.trim()) { out.innerHTML = '<p class="msg err">Ingresa el nombre del revisor o su identificador.</p>'; return; }
-      var m = find(q);
-      if (!m.length) { out.innerHTML = '<p class="msg err">Ningún revisor coincide en esta muestra de la nómina pública.</p>'; return; }
-      out.innerHTML = m.map(proofCard).join("");
+      if (!q.trim()) { out.innerHTML = '<p class="muted">Ingresa un nombre para consultar la muestra pública.</p>'; return; }
+      var m = D.find(q);
+      out.innerHTML = m.length ? '<p class="muted" style="margin-bottom:12px">' + m.length + ' resultado(s) en la muestra · edición ' + D.EDITION + '</p>' + m.map(proofCard).join("")
+        : '<div class="empty"><b>Sin coincidencias</b><span>Ningún registro de la muestra coincide. Prueba con “Larrain”, “Medina” o una región.</span></div>';
     }
     if (btn) btn.addEventListener("click", run);
-    if (input) input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); run(); } });
-    if (out) out.innerHTML = '<p class="small">Muestra pública: ' + ENTITIES.length + ' fichas de la edición ' + EDITION + '. Prueba con “Larrain” o “Medina”.</p>';
+    if (input) input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); run(); } });
+    out.innerHTML = '<p class="muted">Muestra pública: ' + D.ENTITIES.length + ' fichas de la edición ' + D.EDITION + '. Prueba con “Larrain” o “Medina”.</p>';
+  }
+
+  function rowsFor(list) {
+    return list.map(function (e) {
+      var x = expiry(e), j = july(e);
+      return '<tr><td><a class="row-title" href="/revisor?id=' + encodeURIComponent(e.id) + '">' + esc(e.name) + '</a><div class="row-sub">' + esc(e.id) + '</div></td>' +
+        '<td>' + esc(e.category) + '</td><td>' + stateLabel(x) + '</td><td class="num">' + x.date + '</td>' +
+        '<td>' + badge(j.cls, j.key === "unknown" ? "No verificado" : "Julio " + j.key.replace("_", " ")) + '</td>' +
+        '<td class="mono muted">' + D.EDITION + '</td></tr>';
+    }).join("");
   }
 
   function initDirectory() {
-    var q = document.getElementById("dirQ"), tbody = document.getElementById("dirRows"), count = document.getElementById("dirCount");
+    var q = document.getElementById("dirQ"), body = document.getElementById("dirRows"), count = document.getElementById("dirCount");
+    if (!body) return;
+    var status = "all", sort = "exp";
     function render() {
-      var list = find(q.value);
-      if (!q.value.trim()) list = ENTITIES;
-      tbody.innerHTML = list.map(function (e) {
-        var x = expiryClock(e);
-        return '<tr><td><a href="/revisor?id=' + encodeURIComponent(e.id) + '">' + esc(e.name) + '</a></td>' +
-          '<td>' + esc(e.region) + '</td><td class="date">' + fmt(parseDate(e.exp)) + '</td>' +
-          '<td><span class="badge ' + x.cls + '">' + esc(x.label) + '</span></td></tr>';
-      }).join("");
-      count.textContent = list.length + " de " + ENTITIES.length + " fichas";
+      var list = q.value.trim() ? D.find(q.value) : D.ENTITIES.slice();
+      if (status === "attention") list = list.filter(function (e) { return expiry(e).left <= 180; });
+      if (status === "healthy") list = list.filter(function (e) { return expiry(e).left > 180; });
+      list.sort(function (a, b) { return sort === "name" ? a.name.localeCompare(b.name) : D.parseDate(a.exp) - D.parseDate(b.exp); });
+      body.innerHTML = list.length ? rowsFor(list) : '<tr><td colspan="6"><div class="empty"><b>Sin resultados</b><span>Ajusta la búsqueda o los filtros.</span></div></td></tr>';
+      count.textContent = list.length + " de " + D.ENTITIES.length + " registros de muestra";
     }
     if (q) q.addEventListener("input", render);
+    document.querySelectorAll("[data-status]").forEach(function (c) { c.addEventListener("click", function () {
+      status = c.getAttribute("data-status");
+      document.querySelectorAll("[data-status]").forEach(function (x) { x.classList.toggle("active", x === c); });
+      render();
+    }); });
+    document.querySelectorAll("[data-sort]").forEach(function (c) { c.addEventListener("click", function () {
+      sort = c.getAttribute("data-sort");
+      document.querySelectorAll("[data-sort]").forEach(function (x) { x.classList.toggle("active", x === c); });
+      render();
+    }); });
     render();
   }
 
   function initDetail() {
-    var params = new URLSearchParams(location.search), id = params.get("id");
-    var e = ENTITIES.filter(function (x) { return x.id === id; })[0];
     var out = document.getElementById("detailOut");
     if (!out) return;
-    out.innerHTML = e ? proofCard(e) : '<p class="msg err">Ficha no encontrada en esta muestra. <a href="/revisores">Volver al directorio</a>.</p>';
+    var id = new URLSearchParams(location.search).get("id");
+    var e = D.ENTITIES.filter(function (x) { return x.id === id; })[0];
+    out.innerHTML = e ? proofCard(e) : '<div class="empty"><b>Ficha no encontrada</b><span><a href="/revisores">Volver al directorio</a></span></div>';
+  }
+
+  function initRecords() {
+    var body = document.getElementById("recordsRows"), q = document.getElementById("recordsQ");
+    if (!body) return;
+    function render() { var l = q.value.trim() ? D.find(q.value) : D.ENTITIES; body.innerHTML = rowsFor(l); }
+    if (q) q.addEventListener("input", render);
+    render();
+  }
+
+  function initDashboard() {
+    var attention = D.ENTITIES.filter(function (e) { return expiry(e).left <= 180; }).length;
+    var healthy = D.ENTITIES.length - attention;
+    var soon = D.ENTITIES.filter(function (e) { return expiry(e).left <= 365; }).length;
+    function set(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+    set("mRecords", D.ENTITIES.length); set("mAttention", attention); set("mHealthy", healthy); set("mSoon", soon);
+    set("freshness", D.EDITION);
+    var tbody = document.getElementById("dashRows");
+    if (tbody) {
+      var sorted = D.ENTITIES.slice().sort(function (a, b) { return D.parseDate(a.exp) - D.parseDate(b.exp); }).slice(0, 5);
+      tbody.innerHTML = rowsFor(sorted);
+    }
+    var tl = document.getElementById("dashTimeline");
+    if (tl) {
+      var next = D.ENTITIES.slice().sort(function (a, b) { return D.parseDate(a.exp) - D.parseDate(b.exp); }).slice(0, 4);
+      tl.innerHTML = next.map(function (e) {
+        var x = expiry(e);
+        return '<div class="tl-item ' + (x.cls === "bad" ? "bad" : x.cls === "warn" ? "warn" : "") + '"><div class="tl-date">' + x.date + '</div>' +
+          '<div style="font-weight:600;margin-top:3px">' + esc(e.name) + '</div><div class="muted" style="font-size:12px">' + esc(x.label) + '</div></div>';
+      }).join("");
+    }
+    var bar = document.getElementById("coverageBar");
+    if (bar) bar.style.width = Math.round(healthy / D.ENTITIES.length * 100) + "%";
+  }
+
+  function initChanges() {
+    var out = document.getElementById("changeFeed");
+    if (!out) return;
+    out.innerHTML = '<div class="empty"><b>Sin eventos de cambio observados</b>' +
+      '<span>Esta demostración no ingiere ediciones de la nómina, por lo que no hay cambios detectados reales. ' +
+      'El historial y la detección de cambios son funcionalidad planificada, no operativa.</span></div>';
+  }
+
+  function initDeadlines() {
+    var out = document.getElementById("deadlineList");
+    if (!out) return;
+    var sorted = D.ENTITIES.slice().sort(function (a, b) { return D.parseDate(a.exp) - D.parseDate(b.exp); });
+    out.innerHTML = sorted.map(function (e) {
+      var x = expiry(e);
+      return '<div class="feed-item"><div class="feed-when">' + x.date + '</div>' +
+        '<div><div class="feed-title">' + esc(e.name) + '</div><div class="feed-sub">Vigencia de seis años · ' + esc(e.region) + '</div></div>' + stateLabel(x) + '</div>';
+    }).join("");
+  }
+
+  function initNav() {
+    var b = document.querySelector(".mobile-toggle"), n = document.querySelector(".site-nav");
+    if (b && n) b.addEventListener("click", function () { n.classList.toggle("open"); });
+    document.querySelectorAll(".tab").forEach(function (t) { t.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (x) { x.classList.toggle("active", x === t); });
+      var target = t.getAttribute("data-tab");
+      document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== target; });
+    }); });
+    document.querySelectorAll("[data-toast]").forEach(function (b) { b.addEventListener("click", function () {
+      var old = document.querySelector(".toast"); if (old) old.remove();
+      var el = document.createElement("div"); el.className = "toast"; el.textContent = b.getAttribute("data-toast");
+      document.body.appendChild(el); setTimeout(function () { el.remove(); }, 2600);
+    }); });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var page = document.body.getAttribute("data-page");
-    if (page === "home") initLookup();
-    if (page === "directory") initDirectory();
-    if (page === "detail") initDetail();
+    var p = document.body.getAttribute("data-page") || "";
+    initNav();
+    if (p === "home") initLookup();
+    if (p === "directory") initDirectory();
+    if (p === "detail") initDetail();
+    if (p === "records") initRecords();
+    if (p === "dashboard") initDashboard();
+    if (p === "changes") initChanges();
+    if (p === "deadlines") initDeadlines();
   });
 })();

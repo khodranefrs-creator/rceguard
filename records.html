@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis registros — RCE Guard Platform</title>
+<link rel="icon" href="/assets/identity-mark-concept.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css"><script defer src="/assets/data.js"></script><script defer src="/assets/app.js"></script></head>
+<body data-page="records"><div class="app">
+<aside class="sidebar">
+  <a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><span>RCE <span class="dot">Guard</span></span></a>
+  <div class="workspace"><span>Workspace</span><b>Demo · Chile RCE</b></div>
+  <p class="side-group">Monitoreo</p>
+  <a class="side-link" href="/dashboard">▦ Overview</a><a class="side-link" href="/records" aria-current="page">▤ Mis registros</a>
+  <a class="side-link" href="/revisores">⌕ Directorio</a><a class="side-link" href="/changes">⇄ Cambios</a><a class="side-link" href="/deadlines">◷ Plazos</a>
+  <p class="side-group">Próximamente</p>
+  <a class="side-link" href="#">▧ Informes <span class="soon">PLAN</span></a><a class="side-link" href="#">✉ Notificaciones <span class="soon">PLAN</span></a>
+  <a class="side-link" href="#">♧ Equipo <span class="soon">PLAN</span></a><a class="side-link" href="#">⚙ Ajustes <span class="soon">PLAN</span></a>
+  <div class="side-foot">DEMO PREVIEW · sin autenticación real</div>
+</aside>
+<div class="main-area"><header class="topbar"><h1>Mis registros</h1><div class="spacer"></div><span class="badge info"><span class="dotmark"></span>DEMO PREVIEW</span><div class="avatar">RG</div></header>
+<div class="app-body">
+  <p class="muted" style="margin-bottom:18px">Vista de demostración sobre 8 registros públicos de muestra. No hay seguimiento persistente ni cuentas activas.</p>
+  <section class="panel">
+    <div class="panel-head"><div class="search-row" style="flex:1"><input class="input" id="recordsQ" type="search" placeholder="Buscar en la muestra…" aria-label="Buscar registros"></div><span class="muted mono" id="mRecords" style="font-size:12px"></span></div>
+    <div class="table-wrap"><table><thead><tr><th>Revisor</th><th>Cat.</th><th>Reloj de vigencia</th><th>Vencimiento</th><th>Julio</th><th>Edición</th></tr></thead><tbody id="recordsRows"></tbody></table></div>
+  </section>
+</div></div></div></body></html>

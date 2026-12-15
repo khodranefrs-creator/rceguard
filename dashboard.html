@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview — RCE Guard Platform</title>
+<link rel="icon" href="/assets/identity-mark-concept.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<script defer src="/assets/data.js"></script><script defer src="/assets/app.js"></script>
+</head>
+<body data-page="dashboard">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><span>RCE <span class="dot">Guard</span></span></a>
+  <div class="workspace"><span>Workspace</span><b>Demo · Chile RCE</b></div>
+  <p class="side-group">Monitoreo</p>
+  <a class="side-link" href="/dashboard" aria-current="page">▦ Overview</a>
+  <a class="side-link" href="/records">▤ Mis registros</a>
+  <a class="side-link" href="/revisores">⌕ Directorio</a>
+  <a class="side-link" href="/changes">⇄ Cambios</a>
+  <a class="side-link" href="/deadlines">◷ Plazos</a>
+  <p class="side-group">Próximamente</p>
+  <a class="side-link" href="#">▧ Informes <span class="soon">PLAN</span></a>
+  <a class="side-link" href="#">✉ Notificaciones <span class="soon">PLAN</span></a>
+  <a class="side-link" href="#">♧ Equipo <span class="soon">PLAN</span></a>
+  <a class="side-link" href="#">⚙ Ajustes <span class="soon">PLAN</span></a>
+  <div class="side-foot">DEMO PREVIEW · sin autenticación real<br>Datos: muestra pública Dic 2026</div>
+</aside>
+<div class="main-area">
+  <header class="topbar"><h1>Overview</h1><div class="spacer"></div><span class="badge info"><span class="dotmark"></span>DEMO PREVIEW</span><a class="btn btn-ghost btn-sm" href="/">Salir</a><div class="avatar">RG</div></header>
+  <div class="app-body">
+    <div class="card" style="margin-bottom:20px;border-left:3px solid var(--teal)">
+      <b>Vista de demostración</b><p class="muted" style="font-size:13px;margin-top:4px">Todas las cifras se calculan sobre 8 registros públicos de muestra. No hay monitoreo en vivo, cuentas ni notificaciones activas.</p>
+    </div>
+    <div class="grid g4" style="margin-bottom:20px">
+      <div class="metric teal"><div class="k">Registros monitorados</div><div class="v" id="mRecords">—</div><div class="s">Muestra pública</div></div>
+      <div class="metric warn"><div class="k">Requieren atención</div><div class="v" id="mAttention">—</div><div class="s">Ventana ≤ 6 meses</div></div>
+      <div class="metric"><div class="k">Próximos vencimientos</div><div class="v" id="mSoon">—</div><div class="s">Dentro de 12 meses</div></div>
+      <div class="metric"><div class="k">Edición verificada</div><div class="v" id="freshness" style="font-size:18px">—</div><div class="s">Fuente: nómina MINVU</div></div>
+    </div>
+    <div class="grid g2" style="grid-template-columns:2fr 1fr">
+      <section class="panel">
+        <div class="panel-head"><div><h3>Registros seguidos</h3><p class="muted" style="font-size:12px">Ordenados por vencimiento más próximo</p></div><a class="btn btn-ghost btn-sm" href="/records">Ver todos</a></div>
+        <div class="table-wrap"><table><thead><tr><th>Revisor</th><th>Cat.</th><th>Reloj</th><th>Vencimiento</th><th>Fuente</th></tr></thead><tbody id="dashRows"></tbody></table></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3>Próximos hitos</h3><a href="/deadlines" class="btn btn-ghost btn-sm">Calendario</a></div>
+        <div class="panel-body"><div class="timeline" id="dashTimeline"></div></div>
+      </section>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <section class="panel"><div class="panel-head"><h3>Cobertura de la muestra</h3><span class="mono muted">DEMO</span></div><div class="panel-body">
+        <p class="muted" style="font-size:13px">Registros sin atención inmediata</p>
+        <div style="height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin:12px 0 8px"><div id="coverageBar" style="height:100%;background:var(--green);width:0"></div></div>
+        <p class="mono muted">Estados calculados desde la fecha oficial de la nómina.</p>
+      </div></section>
+      <section class="panel"><div class="panel-head"><h3>Actividad reciente</h3><a href="/changes" class="btn btn-ghost btn-sm">Cambios</a></div><div class="panel-body">
+        <div class="empty"><b>Sin eventos observados</b><span>La detección de cambios requiere ingerir varias ediciones de la nómina. No hay eventos reales en esta demostración.</span></div>
+      </div></section>
+    </div>
+  </div>
+</div></div>
+</body>
+</html>

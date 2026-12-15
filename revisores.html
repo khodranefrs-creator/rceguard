@@ -1,29 +1,36 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Directorio de revisores — RCE Guard</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directorio de registros — RCE Guard</title>
 <link rel="icon" href="/assets/identity-mark-concept.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script>
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css"><script defer src="/assets/data.js"></script><script defer src="/assets/app.js"></script></head>
 <body data-page="directory">
-<div class="notice">Muestra pública de registros del MINVU · edición diciembre 2026 · implementación independiente.</div>
-<header class="site"><div class="wrap">
-  <div class="brand-row"><a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><b>RCE <span>Guard</span></b></a>
-  <div class="counter"><strong>117</strong><span>inscripciones seguidas en el registro</span></div></div>
-  <nav class="main" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/revisores" aria-current="page">Directorio</a><a href="/pricing">Precios</a><a href="/docs">Documentación</a><a href="/privacy">Privacidad</a></nav>
-</div></header>
-<main class="wrap">
-  <h1>Directorio de revisores inscritos</h1>
-  <p class="lede">Fichas públicas de la nómina del MINVU. Esta demostración incluye una muestra; la nómina completa se verifica en el portal oficial.</p>
-  <div class="card">
-    <div class="lookup"><label class="sr-only" for="dirQ">Buscar revisor</label><input id="dirQ" type="search" placeholder="Buscar por nombre o región"><span class="small" id="dirCount" aria-live="polite"></span></div>
-    <div style="overflow-x:auto;margin-top:14px">
-      <table><thead><tr><th>Revisor</th><th>Región</th><th>Vencimiento</th><th>Reloj</th></tr></thead><tbody id="dirRows"></tbody></table>
+<div class="notice-bar">Muestra pública de la nómina del MINVU · edición diciembre 2026 · 8 de 117 registros.</div>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><span>RCE <span class="dot">Guard</span></span></a>
+<button class="mobile-toggle" aria-label="Abrir navegación">☰</button>
+<nav class="site-nav"><a href="/product">Producto</a><a href="/revisores" aria-current="page">Directorio</a><a href="/dashboard">Plataforma</a><a href="/pricing">Precios</a><a href="/docs">Recursos</a><a href="/dashboard" class="nav-cta">Abrir demo</a></nav></div></header>
+<main class="wrap section tight">
+  <div class="section-head"><div><p class="eyebrow">Directorio</p><h1 style="font-size:clamp(28px,4vw,42px)">Encuentra una inscripción</h1></div>
+    <p class="muted" style="max-width:420px">Busca por nombre o región. Los estados se calculan sobre los registros de muestra y no constituyen un dictamen legal.</p></div>
+  <section class="panel">
+    <div class="panel-head">
+      <div class="search-row" style="flex:1"><input class="input" id="dirQ" type="search" placeholder="Buscar por nombre o región…" aria-label="Buscar revisores"></div>
+      <span class="mono muted" id="dirCount" style="font-size:12px"></span>
     </div>
-  </div>
-  <p class="small">Fuente: Ministerio de Vivienda y Urbanismo (MINVU) — DITEC, Nómina de inscritos en el Registro Nacional de Revisores de Cálculo Estructural, edición de diciembre de 2026.</p>
+    <div class="panel-body" style="padding-bottom:12px">
+      <div class="filter-chips">
+        <button class="chip active" data-status="all">Todos</button>
+        <button class="chip" data-status="attention">Atención</button>
+        <button class="chip" data-status="healthy">Vigentes</button>
+        <span style="flex:1"></span>
+        <button class="chip active" data-sort="exp">Orden: vencimiento</button>
+        <button class="chip" data-sort="name">Orden: nombre</button>
+      </div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Revisor</th><th>Cat.</th><th>Reloj de vigencia</th><th>Vencimiento</th><th>Julio</th><th>Edición</th></tr></thead><tbody id="dirRows"></tbody></table></div>
+  </section>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><span class="badge info">Fuente: MINVU · DITEC</span><span class="badge neutral">Datos de muestra</span><span class="badge unknown">Sin evidencia ≠ vencido</span></div>
 </main>
-<footer><div class="wrap"><p>Implementación de referencia independiente — no afiliada al MINVU ni al Estado de Chile.</p><p><a href="/">Inicio</a> · <a href="/pricing">Precios</a> · <a href="/docs">Documentación</a></p></div></footer>
-</body>
-</html>
+<footer class="foot"><div class="wrap"><p>Implementación de referencia independiente — no afiliada al MINVU ni al Estado de Chile.</p><p><a href="/">Inicio</a> · <a href="/privacy">Privacidad</a> · <a href="/docs">Documentación</a></p></div></footer>
+</body></html>
