@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Concept B: monitoring signal">
+  <title>Concept B — Monitoring Signal</title>
+  <rect x="7" y="42" width="12" height="15" rx="2" fill="#0A1120" opacity=".55"/>
+  <rect x="26" y="30" width="12" height="27" rx="2" fill="#0A1120"/>
+  <rect x="45" y="16" width="12" height="41" rx="2" fill="#0E9387"/>
+  <path d="M7 30 L32 18 L51 9" fill="none" stroke="#2DBFAF" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/>
+</svg>

@@ -91,3 +91,9 @@ Fake metrics, invented testimonials, government seals, fabricated affiliations, 
 ## 7. Accessibility and motion `[R]`
 
 WCAG 2.2 AA target: 4.5:1 contrast, keyboard navigation, labelled controls, no colour-only status, visible focus, `prefers-reduced-motion`. Every status includes a text label.
+
+---
+
+## 8. Addendum (2026-12-15) — Brand independence
+
+The visual direction above remains in force. The brand mark has been replaced with an original navy/teal hexagonal "Trace Seal" (`assets/brand-mark.svg`), documented in `p1-brand-mark-decision.md`. All brand-asset restrictions and disclosure requirements are now governed by **`brand-independence-policy.md`**, which is additive and does not alter this strategy.

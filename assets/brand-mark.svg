@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t d">
+  <title id="t">RCE Guard independent brand mark</title>
+  <desc id="d">A navy hexagonal verification frame enclosing a teal diamond and a white centre square. Original independent mark; no shield, clock or government imagery.</desc>
+  <path d="M32 3 L57 17.5 V46.5 L32 61 L7 46.5 V17.5 Z" fill="#0A1120"/>
+  <path d="M32 11 L50 21.5 V42.5 L32 53 L14 42.5 V21.5 Z" fill="#FFFFFF"/>
+  <path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#0E9387"/>
+  <rect x="28.5" y="28.5" width="7" height="7" rx="1" fill="#FFFFFF"/>
+</svg>

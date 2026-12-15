@@ -1,42 +1,55 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Precios — RCE Guard</title>
-<link rel="icon" href="/assets/identity-mark-concept.svg" type="image/svg+xml">
+<title>Precios — referencia del servicio original — RCE Guard</title>
+<link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/system.css"></head>
+<link rel="stylesheet" href="/assets/system.css">
+<script defer src="/assets/data.js"></script><script defer src="/assets/app.js"></script></head>
 <body>
-<div class="notice-bar">Modelo comercial documentado · el checkout no está habilitado en esta implementación de referencia.</div>
-<header class="site-header"><div class="wrap"><a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><span>RCE <span class="dot">Guard</span></span></a>
+<div class="notice-bar">Precios publicados por el servicio original · observados el 15-12-2026 · referencia informativa, no nuestra oferta · sin checkout operativo.</div>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><img src="/assets/brand-mark.svg" alt=""><span>RCE <span class="dot">Guard</span></span></a>
 <button class="mobile-toggle" aria-label="Abrir navegación">☰</button>
 <nav class="site-nav"><a href="/product">Producto</a><a href="/revisores">Directorio</a><a href="/dashboard">Plataforma</a><a href="/pricing" aria-current="page">Precios</a><a href="/docs">Recursos</a><a href="/dashboard" class="nav-cta">Abrir demo</a></nav></div></header>
 <main>
 <section class="section" style="background:#fff"><div class="wrap">
-  <div class="section-head"><div><p class="eyebrow">Precios</p><h1 style="font-size:clamp(30px,4vw,48px)">Paga por registro, no por alertas.</h1></div>
-  <p class="muted" style="max-width:420px">El primer registro a precio completo; cada adicional cuesta menos. La cantidad en el checkout es el número de registros cubiertos.</p></div>
-  <div class="grid g2" style="max-width:860px">
-    <div class="card"><p class="eyebrow">Para consultas ocasionales</p><h3 style="margin-top:8px">Gratis</h3><p class="mono" style="font-size:30px;margin:16px 0 8px">US$ 0</p>
+  <div class="section-head"><div><p class="eyebrow">Referencia de precios</p><h1 style="font-size:clamp(30px,4vw,48px)">Mensual o anual: la diferencia, sin ambigüedad.</h1></div>
+  <p class="muted" style="max-width:440px">Estas cifras reproducen información <strong>pública del servicio original</strong> (rceguard.com), no una decisión comercial nuestra ni una oferta vigente en este proyecto.</p></div>
+
+  <div class="card" style="border-left:3px solid var(--teal);margin-bottom:24px">
+    <b>Fuente de las cifras</b>
+    <p class="muted" style="font-size:13px;margin-top:6px">Página pública de precios de rceguard.com (<span class="mono">/pricing.html</span>) y modal de compra público (<span class="mono">buy-modal.js?v=1</span>), consultados el 15 de diciembre de 2026. Nuestro proyecto es una implementación de referencia: no cobra, no factura y no procesa pagos.</p>
+  </div>
+
+  <div class="grid g2" style="max-width:900px">
+    <div class="card"><p class="eyebrow">Plan gratuito · servicio original</p><h3 style="margin-top:8px">Gratis</h3><p class="mono" style="font-size:30px;margin:16px 0 8px">US$ 0</p>
       <ul class="muted" style="padding-left:18px;line-height:2;font-size:14px"><li>1 registro consultado</li><li>Estado actual completo</li><li>Sin alertas</li><li>Informe difuminado a petición</li></ul>
       <a class="btn btn-ghost btn-block" href="/revisores" style="margin-top:20px">Consultar directorio</a></div>
-    <div class="card" style="border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset"><p class="eyebrow">Para titulares y oficinas</p><h3 style="margin-top:8px">Pro</h3><p class="mono" style="font-size:30px;margin:16px 0 4px">US$ 10 <span class="muted" style="font-size:13px">/ mes</span></p><p class="muted" style="font-size:13px">primer registro · US$ 79/año</p>
+    <div class="card" style="border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset"><p class="eyebrow">Plan Pro · servicio original</p><h3 style="margin-top:8px">Pro</h3><p class="mono" style="font-size:30px;margin:16px 0 4px">US$ 10 <span class="muted" style="font-size:13px">/ mes · 1.er registro</span></p><p class="muted" style="font-size:13px">o <b>US$ 79 / año</b> · 1.er registro</p>
       <ul class="muted" style="padding-left:18px;line-height:2;font-size:14px;margin-top:14px"><li>Alertas por correo</li><li>PDF completo e historial</li><li>Avisos 12/6/3/1 meses</li><li>Reloj de julio y cambios</li></ul>
-      <button class="btn btn-primary btn-block" data-toast="El checkout no está habilitado en esta demostración." style="margin-top:20px">Ver planes</button></div>
+      <button class="btn btn-primary btn-block" data-toast="No hay checkout operativo en esta implementación de referencia." style="margin-top:20px">Ver condiciones</button></div>
   </div>
 </div></section>
 
-<section class="section tight"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Tarifa decreciente</p><h2>Cubrir más registros cuesta menos por unidad.</h2></div></div>
-<div class="panel"><div class="table-wrap"><table><thead><tr><th>Registros</th><th>Mensual por registro</th><th>Total mensual de ejemplo</th><th>Anual por registro</th></tr></thead><tbody>
-<tr><td>1</td><td class="mono">US$ 10,00</td><td class="mono">US$ 10,00</td><td class="mono">US$ 79</td></tr>
-<tr><td>2–4</td><td class="mono">US$ 6,25</td><td class="muted">según cantidad</td><td class="mono">US$ 49</td></tr>
-<tr><td>5–9</td><td class="mono">US$ 3,75</td><td class="muted">según cantidad</td><td class="mono">US$ 29</td></tr>
-<tr><td>10+</td><td class="mono">US$ 2,50</td><td class="mono">US$ 50,00 (10 registros)</td><td class="mono">US$ 19</td></tr>
-</tbody></table></div><div class="panel-body"><p class="muted" style="font-size:13px">Sin cargos por alerta ni tasas de trámite. Los importes se calculan en el servidor, nunca en el navegador.</p></div></div>
+<section class="section tight"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Comparación clara</p><h2>Mensual frente a anual, por registro.</h2></div>
+<p class="muted" style="max-width:430px">Ambas columnas son las tarifas que el servicio original publica. No sumamos cargos, no aplicamos descuentos propios y no afirmamos que exista una suscripción activa aquí.</p></div>
+<div class="panel"><div class="table-wrap"><table>
+<thead><tr><th>Registros cubiertos</th><th>Mensual · por registro</th><th>Mensual · total</th><th>Anual · por registro</th><th>Anual · total (12 meses)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="mono">US$ 10,00</td><td class="mono">US$ 10,00</td><td class="mono">US$ 79</td><td class="mono">US$ 79</td></tr>
+<tr><td>2</td><td class="mono">US$ 6,25</td><td class="mono">US$ 16,25</td><td class="mono">US$ 49</td><td class="mono">US$ 128</td></tr>
+<tr><td>3</td><td class="mono">US$ 6,25</td><td class="mono">US$ 22,50</td><td class="mono">US$ 49</td><td class="mono">US$ 177</td></tr>
+<tr><td>4</td><td class="mono">US$ 6,25</td><td class="mono">US$ 28,75</td><td class="mono">US$ 49</td><td class="mono">US$ 226</td></tr>
+<tr><td>5–9</td><td class="mono">US$ 3,75</td><td class="muted">según cantidad</td><td class="mono">US$ 29</td><td class="muted">según cantidad</td></tr>
+<tr><td>10 en adelante</td><td class="mono">US$ 2,50</td><td class="muted">10 registros = US$ 50,00</td><td class="mono">US$ 19</td><td class="muted">según cantidad</td></tr>
+</tbody></table></div>
+<div class="panel-body"><p class="muted" style="font-size:13px">La primera fila corresponde siempre al <b>primer registro</b>; las filas siguientes indican la tarifa de los <b>registros adicionales</b> dentro de ese rango. Ejemplo con un registro: 12 pagos mensuales de US$ 10 suman US$ 120; la tarifa anual publicada es US$ 79. Diferencia: US$ 41. Cifras calculadas a partir de las tarifas publicadas por el servicio original.</p></div></div>
 </div></section>
 
-<section class="section tight" style="background:#fff"><div class="wrap"><div class="card"><h3>Términos claros</h3>
-<p class="muted" style="margin-top:10px">La vigilancia es la misma para todos: los planes cambian lo que ves, no cuánto vigilamos. Ningún informe se pierde jamás. No renovamos ni presentamos gestiones ante el MINVU.</p>
-<p class="muted" style="font-size:13px;margin-top:12px">Este sitio no procesa pagos. Los precios reproducen el modelo documentado y no constituyen una oferta comercial vigente.</p></div></div></section>
+<section class="section tight" style="background:#fff"><div class="wrap"><div class="grid g2">
+  <div class="card"><h3>Condiciones publicadas</h3><p class="muted" style="margin-top:10px">La cantidad en el checkout del servicio original es el número de registros cubiertos. Sin cargos por alerta, sin tasas de trámite y sin «tasas del gobierno». La vigilancia es la misma en ambos planes: el plan cambia lo que se ve.</p></div>
+  <div class="card" style="border-color:var(--amber)"><h3>Límites de esta página</h3><p class="muted" style="margin-top:10px">No hay checkout, facturación ni suscripción operativa en este proyecto. Los botones solo muestran un aviso. Ningún precio aquí debe interpretarse como una oferta comercial nuestra ni como respaldo del servicio original.</p></div>
+</div></div></section>
 </main>
-<script defer src="/assets/data.js"></script><script defer src="/assets/app.js"></script>
-<footer class="foot"><div class="wrap"><p>Implementación de referencia independiente — no afiliada al MINVU ni al Estado de Chile.</p><p><a href="/">Inicio</a> · <a href="/product">Producto</a> · <a href="/docs">Documentación</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p>Implementación de referencia independiente — no afiliada al MINVU ni al Estado de Chile. Precios atribuidos al servicio original.</p><p><a href="/">Inicio</a> · <a href="/product">Producto</a> · <a href="/docs">Documentación</a></p></div></footer>
 </body></html>
