@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "rewrites": [
+    { "source": "/revisores", "destination": "/revisores.html" },
+    { "source": "/revisor", "destination": "/revisor.html" },
+    { "source": "/pricing", "destination": "/pricing.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/docs", "destination": "/docs.html" }
+  ]
+}

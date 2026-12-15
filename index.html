@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCE Guard — el guardián de la inscripción RCE en Chile</title>
+<meta name="description" content="Vigilancia sobre la nómina pública del Registro Nacional de Revisores de Cálculo Estructural del MINVU: dos relojes, cambios detectados y prueba fechada.">
+<link rel="icon" href="/assets/identity-mark-concept.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/app.js"></script>
+</head>
+<body data-page="home">
+<div class="notice">Implementación de referencia independiente — demostración pública con una muestra de la nómina; no es el servicio comercial ni tramita renovaciones.</div>
+<header class="site"><div class="wrap">
+  <div class="brand-row">
+    <a class="brand" href="/"><img src="/assets/identity-mark-concept.svg" alt=""><b>RCE <span>Guard</span></b></a>
+    <div class="counter"><strong>117</strong><span>inscripciones seguidas en el registro</span></div>
+  </div>
+  <nav class="main" aria-label="Navegación principal">
+    <a href="/" aria-current="page">Inicio</a><a href="/revisores">Directorio</a><a href="/pricing">Precios</a><a href="/docs">Documentación</a><a href="/privacy">Privacidad</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Agrega tu inscripción — la vigilancia comienza al instante.</h1>
+    <p class="lede">RCE Guard relee la nómina pública del MINVU y vigila los dos relojes que verdaderamente importan: la vigencia de seis años y la actualización anual de antecedentes de julio. La persona que vigilas no puede saberlo.</p>
+    <section class="card" aria-labelledby="lookupTitle">
+      <h3 id="lookupTitle">Mira la ficha de tu revisor — gratis, sin cuenta</h3>
+      <p class="small">Escribe un nombre: la ficha pública muestra tipo, categoría, región, fecha de vencimiento exacta y el estado de ambos relojes.</p>
+      <div class="lookup">
+        <label class="sr-only" for="lookupQ">Nombre del revisor</label>
+        <input id="lookupQ" type="search" placeholder="Nombre del revisor, ej. Larrain" autocomplete="off">
+        <button class="btn" id="lookupBtn" type="button">Mostrar mi ficha</button>
+      </div>
+      <div id="lookupOut" aria-live="polite"></div>
+    </section>
+  </section>
+
+  <h2>Qué vigilamos</h2>
+  <div class="grid three">
+    <section class="card"><h3>El vencimiento de seis años</h3><p class="small">Avisos escalonados a 12, 6, 3 y 1 meses, calculados desde la fecha oficial de la nómina — nunca desde una fecha escrita a mano.</p></section>
+    <section class="card"><h3>El reloj de julio</h3><p class="small">La actualización anual de antecedentes (D.S. 134, art. 24). Sin actualización, la inscripción queda suspendida automáticamente hasta cumplir.</p></section>
+    <section class="card"><h3>Los cambios entre ediciones</h3><p class="small">Renovación registrada, cambio de estado, renombramiento o desaparición: cada cambio se fecha y se conserva.</p></section>
+  </div>
+
+  <h2>Lo que nunca te vamos a pedir</h2>
+  <div class="trust">
+    <p>Cartas y correos de aspecto oficial circulan en todos los rubros regulados. Queda por escrito:</p>
+    <ul class="small">
+      <li>Tu contraseña de ningún portal del Estado — todo lo que vigilamos es registro público.</li>
+      <li>Un pago por correo, teléfono, texto o carta — los planes se pagan solo en el sitio.</li>
+      <li>Una «tasa del gobierno» — no somos el gobierno y no cobramos nada para él.</li>
+      <li>Tu RUT, cédula o datos bancarios por correo o teléfono.</li>
+      <li>Acceso a tu computadora, ni instalación de software.</li>
+    </ul>
+    <p class="small">RCE Guard no está afiliado al MINVU ni al Estado de Chile. El revisor renueva y actualiza su propia inscripción.</p>
+  </div>
+
+  <h2>Estado de esta implementación</h2>
+  <div class="card">
+    <p><span class="badge ok">Funciona</span> Consulta de fichas de la muestra pública, directorio, cálculo de ambos relojes, páginas de precios y privacidad, y navegación responsive.</p>
+    <p><span class="badge warn">Planificado</span> Ingesta automática de todas las ediciones, historial de cambios persistente, alertas por correo y SMS, informes PDF y checkout. Requieren infraestructura y autorización de despliegue; <strong>no se presentan como funciones activas</strong>.</p>
+    <p class="small">Los datos mostrados son una muestra de registros públicos de la edición de diciembre de 2026. Verifique cualquier ficha en <a href="https://proveedores-tecnicos.minvu.gob.cl" rel="noopener">el portal oficial del MINVU</a>.</p>
+  </div>
+</main>
+<footer><div class="wrap">
+  <p>El guardián de la inscripción RCE en Chile. Implementación de referencia independiente basada en fuentes públicas.</p>
+  <p><a href="/revisores">Directorio</a> · <a href="/pricing">Precios</a> · <a href="/docs">Documentación</a> · <a href="/privacy">Privacidad</a> · <a href="https://github.com/khodranefrs-creator/rceguard" rel="noopener">Código fuente</a></p>
+</div></footer>
+</body>
+</html>
